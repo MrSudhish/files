@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SUDHISH S S • Portfolio</title>
+  <meta name="description" content="Portfolio of SUDHISH S S — AI Vision • Python • Cybersecurity aspirant." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0f14;
+      --panel:#0f1520;
+      --text:#e7eef7;
+      --muted:#a6b3c2;
+      --brand:#5cc8ff;
+      --accent:#6df5cf;
+      --line: rgba(255,255,255,.08);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f7fafc;
+        --panel:#ffffff;
+        --text:#0c1623;
+        --muted:#4b5a6a;
+        --line: rgba(10,20,30,.08);
+        --shadow: 0 10px 30px rgba(0,0,0,.08);
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 100% -10%, rgba(92,200,255,.12), transparent 60%),
+                  radial-gradient(800px 600px at -10% 110%, rgba(109,245,207,.10), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      scroll-behavior:smooth;
+    }
+    a{color:var(--brand); text-decoration:none}
+    a:hover{opacity:.9; text-decoration:underline}
+    .container{width:min(1100px, 92%); margin-inline:auto}
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter:saturate(140%) blur(10px);
+      background: color-mix(in oklab, var(--bg) 80%, transparent);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{display:flex; gap:10px; align-items:center; font-weight:800; letter-spacing:.4px}
+    .badge{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:6px 10px; border:1px solid var(--line); border-radius:999px;
+      font-size:12px; color:var(--muted);
+      background: linear-gradient(180deg, color-mix(in oklab, var(--panel) 92%, transparent), var(--panel));
+    }
+    nav ul{margin:0; padding:0; list-style:none; display:flex; gap:20px; align-items:center}
+    nav a{display:inline-block; padding:8px 12px; border-radius:10px; color:var(--text)}
+    nav a:hover{background:rgba(255,255,255,.06); text-decoration:none}
+    /* Hero */
+    .hero{padding:72px 0 36px}
+    .hero .wrap{
+      display:grid; grid-template-columns: 1.2fr .9fr; gap:28px; align-items:center;
+    }
+    .tag{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:6px 10px; border:1px dashed var(--line); border-radius:999px;
+      font-size:12px; color:var(--muted); margin-bottom:14px;
+    }
+    h1{font-size: clamp(28px, 5vw, 48px); line-height:1.1; margin:10px 0 12px}
+    .lead{color:var(--muted); font-size: clamp(15px, 2.2vw, 18px)}
+    .cta{display:flex; gap:12px; margin-top:20px; flex-wrap:wrap}
+    .btn{
+      padding:12px 16px; border-radius:12px; border:1px solid var(--line);
+      background: linear-gradient(180deg, color-mix(in oklab, var(--panel) 95%, transparent), var(--panel));
+      color:var(--text); box-shadow:var(--shadow);
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background: linear-gradient(180deg, var(--brand), #4ca8e6); color:#00121e; border:none}
+    .btn.ghost{background:transparent}
+    .card{
+      background: linear-gradient(180deg, color-mix(in oklab, var(--panel) 96%, transparent), var(--panel));
+      border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
+    }
+    .hero .photo{
+      aspect-ratio: 4/3; border-radius:var(--radius);
+      background:
+        radial-gradient(800px 400px at 100% 0, rgba(92,200,255,.18), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      display:grid; place-items:center; font-weight:700; color:var(--muted);
+    }
+    /* Sections */
+    section{padding:28px 0}
+    .section-title{
+      display:flex; align-items:center; gap:10px; margin:6px 0 18px;
+      font-size:20px; letter-spacing:.3px;
+    }
+    .section-title .line{height:1px; background:var(--line); flex:1}
+    /* Grids */
+    .grid{display:grid; gap:16px}
+    .grid.cols-3{grid-template-columns: repeat(3, 1fr)}
+    .grid.cols-2{grid-template-columns: repeat(2, 1fr)}
+    @media (max-width: 920px){ .hero .wrap{grid-template-columns:1fr} .grid.cols-3{grid-template-columns:1fr 1fr} }
+    @media (max-width: 640px){ .grid.cols-3{grid-template-columns:1fr} .grid.cols-2{grid-template-columns:1fr} }
+    /* About */
+    .about p{margin:0}
+    /* Skills */
+    .chips{display:flex; flex-wrap:wrap; gap:10px}
+    .chip{
+      font-size:14px; padding:8px 12px; border:1px solid var(--line); border-radius:12px;
+      background: color-mix(in oklab, var(--panel) 96%, transparent);
+      color:var(--text)
+    }
+    /* Project card */
+    .project{padding:16px}
+    .project h3{margin:6px 0 6px; font-size:18px}
+    .meta{font-size:13px; color:var(--muted)}
+    .project .thumb{
+      aspect-ratio: 16/9; border-radius:12px; border:1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01)),
+        repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 2px, transparent 2px 6px);
+      margin-bottom:10px;
+    }
+    /* Timeline */
+    .timeline{position:relative; padding-left:18px}
+    .timeline::before{
+      content:""; position:absolute; left:7px; top:0; bottom:0; width:2px; background:var(--line)
+    }
+    .t-item{position:relative; padding:10px 12px 10px 16px; border:1px solid var(--line); border-radius:12px; margin:12px 0; background: color-mix(in oklab, var(--panel) 96%, transparent)}
+    .t-item::before{content:""; position:absolute; left:-3px; top:16px; width:8px; height:8px; border-radius:50%; background:var(--brand); box-shadow:0 0 0 3px color-mix(in oklab, var(--brand) 20%, transparent)}
+    /* Contact */
+    .contact{
+      display:grid; grid-template-columns: 1.2fr .8fr; gap:16px
+    }
+    @media (max-width: 920px){ .contact{grid-template-columns:1fr} }
+    form{display:grid; gap:10px}
+    input, textarea{
+      width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background: color-mix(in oklab, var(--panel) 96%, transparent); color:var(--text)
+    }
+    textarea{min-height:140px; resize:vertical}
+    .note{font-size:13px; color:var(--muted)}
+    /* Footer */
+    footer{padding:30px 0 60px; color:var(--muted); text-align:center}
+    /* Utilities */
+    .row{display:flex; gap:10px; flex-wrap:wrap}
+    .split{display:flex; justify-content:space-between; gap:10px; align-items:center}
+    .nowrap{white-space:nowrap}
+    .pill{padding:6px 10px; border-radius:999px; font-size:12px; border:1px solid var(--line); color:var(--muted)}
+    .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="badge" aria-hidden="true">👋</span>
+        <span>SUDHISH S S</span>
+      </div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact" class="pill">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container wrap">
+      <div>
+        <div class="tag">🎯 Grey-Hat-in-training • Python Dev • AI Vision</div>
+        <h1>Hey, I’m <span style="background:linear-gradient(90deg,var(--brand),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent;">Sudhish</span> — building AI-powered vision systems and levelling up in cybersecurity.</h1>
+        <p class="lead">BE Mechanical @ BIT Sathyamangalam (2023–2027). I love shipping practical tools: computer-vision defect detection, neat automations, and clean UIs. On the side, I’m learning ethical hacking daily.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">See my work</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/sudhish1221" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn ghost" href="mailto:mrsudhish1221@gmail.com">Email me</a>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <span class="pill">🏆 Best Innovative Design — EDII</span>
+          <span class="pill">🏅 Semi-Finalist — EDII Hackathon</span>
+          <span class="pill nowrap">🧪 YOLO + OpenCV</span>
+        </div>
+      </div>
+      <div class="photo card" aria-label="Profile visual">
+        <span>your photo / logo here</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="container about">
+    <div class="section-title"><strong>About</strong><span class="line"></span></div>
+    <div class="card" style="padding:16px">
+      <p>Hi! I’m Sudhish. I tinker with computer vision and backend bits, aiming to become a cybersecurity specialist and strong Python developer. I enjoy turning rough ideas into working prototypes with simple, readable code and thoughtful UX.</p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="container">
+    <div class="section-title"><strong>Skills</strong><span class="line"></span></div>
+    <div class="grid cols-3">
+      <div class="card" style="padding:16px">
+        <h3>Core</h3>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">OpenCV</span>
+          <span class="chip">YOLO</span>
+          <span class="chip">NumPy</span>
+          <span class="chip">Pandas</span>
+          <span class="chip">Linux</span>
+          <span class="chip">Git</span>
+        </div>
+      </div>
+      <div class="card" style="padding:16px">
+        <h3>Cyber & Cloud</h3>
+        <div class="chips">
+          <span class="chip">Ethical Hacking (Learning)</span>
+          <span class="chip">Nginx</span>
+          <span class="chip">AWS (EC2, SNS, Rekognition basics)</span>
+          <span class="chip">Networking</span>
+        </div>
+      </div>
+      <div class="card" style="padding:16px">
+        <h3>Tools & Other</h3>
+        <div class="chips">
+          <span class="chip">SolidWorks</span>
+          <span class="chip">Matplotlib</span>
+          <span class="chip">REST APIs</span>
+          <span class="chip">Telegram Bot</span>
+          <span class="chip">MySQL</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="container">
+    <div class="section-title"><strong>Projects</strong><span class="line"></span></div>
+    <div class="grid cols-3">
+      <article class="project card">
+        <div class="thumb"></div>
+        <h3>AI-Based Vision System for Defect Detection</h3>
+        <p class="meta">YOLO • OpenCV • Real-time</p>
+        <p>Detects paint, weld, and gap defects on a conveyor. Includes live UI and Telegram alerts; supports multi-angle capture via rotating disc.</p>
+        <div class="row">
+          <a class="pill" href="#" onclick="alert('Add your demo link!'); return false;">Demo</a>
+          <a class="pill" href="#" onclick="alert('Add your repo link!'); return false;">Code</a>
+        </div>
+      </article>
+
+      <article class="project card">
+        <div class="thumb"></div>
+        <h3>Autonomous Trash Collection Robot</h3>
+        <p class="meta">Pixhawk • Path Planning • Sensors</p>
+        <p>Semi-autonomous robot for waste pickup; winner of “Best Innovative Design” at EDII. Designed in SolidWorks, integrated sensors & actuators.</p>
+        <span class="pill">Award Winner</span>
+      </article>
+
+      <article class="project card">
+        <div class="thumb"></div>
+        <h3>Weld Defect Detection (Caterpillar Tech Challenge)</h3>
+        <p class="meta">CV • Thermal camera (R&D) • Dashboard</p>
+        <p>Industrial-grade detection pipeline with performance tracking, Telegram alerts, and a simple real-time dashboard.</p>
+        <span class="pill">Finalist Shortlist</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- Experience / Education -->
+  <section id="experience" class="container">
+    <div class="section-title"><strong>Experience & Education</strong><span class="line"></span></div>
+    <div class="grid cols-2">
+      <div class="card" style="padding:16px">
+        <h3>Experience</h3>
+        <div class="timeline">
+          <div class="t-item">
+            <strong>Intern — ITC Limited, PSPD (Kovai Unit)</strong>
+            <div class="meta">Jan 2025 • Manufacturing</div>
+            <p>Exposure to industrial processes and quality systems; explored applying CV for inspection.</p>
+          </div>
+          <div class="t-item">
+            <strong>Hackathons & Challenges</strong>
+            <div class="meta">2024–2025</div>
+            <p>EDII Hackathon Semi-Finalist; Caterpillar Tech Challenge finalist shortlist; Best Innovative Design (EDII) for autonomous robot.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="padding:16px">
+        <h3>Education</h3>
+        <div class="timeline">
+          <div class="t-item">
+            <strong>BE Mechanical Engineering</strong>
+            <div class="meta">Bannari Amman Institute of Technology, Sathyamangalam • 2023–2027</div>
+            <p>Clubs/Focus: Computer Vision, Robotics, Cybersecurity basics.</p>
+          </div>
+        </div>
+        <h3 style="margin-top:14px">Achievements</h3>
+        <div class="row" style="margin-top:8px">
+          <span class="pill">🏆 Best Innovative Design</span>
+          <span class="pill">🏅 EDII Semi-Finalist</span>
+          <span class="pill">📌 Patent — Energy from Cycle Seat (WIP)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container">
+    <div class="section-title"><strong>Contact</strong><span class="line"></span></div>
+    <div class="contact">
+      <div class="card" style="padding:16px">
+        <h3>Let’s build something</h3>
+        <p class="note">This form uses <code>mailto:</code> so it opens your email client. Replace with a backend later if you want.</p>
+        <form action="mailto:mrsudhish1221@gmail.com" method="post" enctype="text/plain">
+          <div class="row">
+            <input name="name" type="text" placeholder="Your name" required />
+            <input name="email" type="email" placeholder="Email" required />
+          </div>
+          <input name="subject" type="text" placeholder="Subject" />
+          <textarea name="message" placeholder="Your message" required></textarea>
+          <div class="split">
+            <button class="btn primary" type="submit">Send Message</button>
+            <a class="btn ghost" href="mailto:mrsudhish1221@gmail.com">Or email directly</a>
+          </div>
+        </form>
+      </div>
+      <div class="card" style="padding:16px">
+        <h3>Links</h3>
+        <p><strong>Email:</strong> <a href="mailto:mrsudhish1221@gmail.com">mrsudhish1221@gmail.com</a></p>
+        <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/sudhish1221" target="_blank" rel="noreferrer">linkedin.com/in/sudhish1221</a></p>
+        <p><strong>Resume:</strong> <a href="#" onclick="alert('Replace with your resume.pdf URL'); return false;">Download PDF</a></p>
+        <p><strong>Location:</strong> India</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div>© <span id="y"></span> SUDHISH S S • Built with HTML & CSS</div>
+    </div>
+  </footer>
+
+  <script>
+    // tiny enhancement: current year in footer
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
